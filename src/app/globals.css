@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #070b14;
+  --panel: #101a2f;
+  --panel-soft: #111c34cc;
+  --text: #e8eefc;
+  --muted: #93a3c7;
+  --accent: #6ea8fe;
+  --danger: #ff6b6b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: radial-gradient(circle at top right, #1b2650, var(--bg) 35%);
+  color: var(--text);
+  font-family: var(--font-geist-sans), Inter, system-ui, sans-serif;
+}
+
+.dashboard { max-width: 1400px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1rem; }
+.hero { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.eyebrow { letter-spacing: .08em; color: #8ca0d0; font-size: .8rem; margin-bottom: .35rem; }
+h1 { margin: 0; font-size: clamp(1.2rem, 3vw, 2rem); max-width: 720px; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+button, select, input { background: #0f1a31; border: 1px solid #2a3e6e; color: var(--text); padding: .58rem .7rem; border-radius: .8rem; }
+button { cursor: pointer; transition: .2s ease; }
+button:hover { transform: translateY(-1px); background: #17274b; }
+.upload { padding: .58rem .75rem; background: #102245; border-radius: .8rem; border: 1px solid #36558f; cursor: pointer; }
+.upload input { display: none; }
+.panel { background: linear-gradient(140deg, #101a2f, #0b1428); border: 1px solid #233b6f; border-radius: 1rem; padding: 1rem; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; }
+.kpi { background: var(--panel-soft); border: 1px solid #28406d; border-radius: .9rem; padding: .9rem; }
+.kpi p { margin: 0; color: var(--muted); font-size: .85rem; }
+.kpi h2 { margin: .3rem 0 0; font-size: 1.4rem; }
+.kpi.danger h2 { color: var(--danger); }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .8rem; }
+.donutPanel { display: grid; gap: .7rem; }
+.donut { width: 180px; height: 180px; border-radius: 50%; margin: 0 auto; position: relative; }
+.donut::after { content: ""; position: absolute; inset: 25%; background: var(--bg); border-radius: 50%; }
+.donutPanel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.donutPanel li { display: flex; justify-content: space-between; color: var(--muted); }
+.bars { display: grid; gap: .5rem; }
+.barRow { display: grid; grid-template-columns: 1fr 2fr auto; gap: .5rem; align-items: center; }
+.barRow span { font-size: .85rem; color: var(--muted); }
+.barTrack { background: #111f3d; border-radius: 999px; height: .66rem; overflow: hidden; }
+.barFill { height: 100%; background: linear-gradient(90deg, #548dff, #9b6bff); }
+.insights ul, .actionPlan ul { margin: 0; padding-left: 1rem; display: grid; gap: .45rem; }
+.tableTop { display: flex; justify-content: space-between; gap: .8rem; align-items: center; }
+.tableTop input { width: min(350px, 100%); }
+.tableWrap { overflow: auto; margin-top: .8rem; }
+table { width: 100%; border-collapse: collapse; min-width: 980px; }
+th, td { padding: .6rem; border-bottom: 1px solid #23345a; font-size: .85rem; text-align: left; }
+th { color: #c6d4f7; }
+.dangerText { color: var(--danger); font-weight: 600; }
+.boardAlert { background: linear-gradient(120deg, #611a1a, #7d2121); border: 1px solid #ff7d7d88; border-radius: .95rem; padding: 1rem; font-size: 1rem; }
+.error { color: #ff8b8b; }
+.hint { color: #9eb0db; text-align: center; padding: 1rem 0 2rem; }
+
+@media (max-width: 720px) {
+  .tableTop { flex-direction: column; align-items: stretch; }
 }
